@@ -1,0 +1,69 @@
+name: Check guide against game
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      game_ref:
+        description: Game revision to check (branch, tag or SHA)
+        default: c9761cce87bfcf28f86aac1312e397b213adcd31
+
+permissions:
+  contents: read
+
+env:
+  GAME_REF: ${{ inputs.game_ref || 'c9761cce87bfcf28f86aac1312e397b213adcd31' }}
+
+jobs:
+  paths:
+    name: Named paths exist
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Ron-warrior/minecraftjs-26-3-web
+          ref: ${{ env.GAME_REF }}
+          path: game
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-paths.mjs game
+
+  focused-tests:
+    name: Focused game tests the guide cites
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Ron-warrior/minecraftjs-26-3-web
+          ref: ${{ env.GAME_REF }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Chunk store (negative Y and section edges)
+        if: always()
+        run: node tests/test-chunk263.mjs
+      - name: Mod API
+        if: always()
+        run: node tests/test-mod-api.mjs
+      - name: Shipped mod packs
+        if: always()
+        run: node tests/test-mod-regression.mjs
+      - name: WebGPU loss fallback (CPU stand-ins, not a GPU run)
+        if: always()
+        run: node tests/test-webgpu-fallback.mjs
+      - name: Protocol self-tests in npm test
+        if: always()
+        run: |
+          node --input-type=module -e "import {runChunkModernSelfTest} from './app/js/protocol/chunk-modern.js'; const r=runChunkModernSelfTest(); console.log(JSON.stringify(r)); if(r.failed.length) process.exit(1)"
+          node --input-type=module -e "import {runConfigModernSelfTest} from './app/js/protocol/config-modern.js'; const r=runConfigModernSelfTest(); console.log(JSON.stringify(r)); if(r.failed.length) process.exit(1)"
+      - name: Separate configuration session self-test (not the TCP route)
+        if: always()
+        run: node --input-type=module -e "import {runConfigSession777SelfTest} from './app/js/protocol/config-session-777.js'; const r=runConfigSession777SelfTest(); console.log(JSON.stringify(r)); if(r.failed.length) process.exit(1)"
+      - name: Generated docs in sync
+        if: always()
+        run: node tools/build-docs.mjs --check

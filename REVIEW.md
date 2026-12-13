@@ -18,3 +18,8 @@ On 2026-12-13, a read-only GitHub tree check against the pinned revision found a
 
 
 A later read of `tcp.js` and `session-modern.js` corrected the configuration example: the raw TCP route invokes `handleModernConfigPacket`, whereas `config-session-777.js` contains a separate session and self-test. This is a source-level route for the pinned revision, not a live handshake result. The review also identified a candidate renderer mismatch: `Renderer.removeChunk` iterates 16 sections while `Chunk263` defines 24. Whether that causes a user-visible problem depends on the calling path and requires a focused reproduction; it has not been tested.
+
+
+## Executed checks
+
+The [Check guide against game](https://github.com/Ron-warrior/MinecraftJS-Context/actions/runs/49179231757) workflow at guide commit `5b6695e` checked out the game at the pinned revision and passed: all 47 game paths named in `SKILL.md`, `GUIDE.md` and `EXAMPLES.md` exist, and these game checks passed on Node 22 — `test-chunk263.mjs`, `test-mod-api.mjs`, `test-mod-regression.mjs`, `test-webgpu-fallback.mjs` (CPU stand-ins), the chunk and config protocol self-tests from `npm test`, the separate `config-session-777` self-test, and the generated-docs sync check. These are Node checks; no browser, GPU or live server was involved. The full `npm test` suite was not run.

@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Prepare guide
-        run: cp SKILL.md GUIDE.md site/
+        run: cp SKILL.md GUIDE.md EXAMPLES.md site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

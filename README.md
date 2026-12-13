@@ -4,10 +4,10 @@ A pasteable development guide for AI agents working on [MinecraftJS 26.3](https:
 
 **To use:** paste this repository's URL into the chat and say **“Use this for my MinecraftJS task.”** An agent with web access should read [SKILL.md](SKILL.md), then use the game repository and its own tools to do the task. If it cannot access the link, paste the contents of SKILL.md instead. A link provides guidance; it cannot guarantee that an agent follows it.
 
-The skill builds on [Context Protocol](https://github.com/Ron-warrior/Context-Protocol), adding project-specific routes for graphics, worlds, protocol, registries, ownership and mods. The [field guide](GUIDE.md) is consulted only when needed. Optional graphs can help orient an agent, but they are not authoritative or required.
+The skill builds on [Context Protocol](https://github.com/Ron-warrior/Context-Protocol), adding project-specific routes for graphics, worlds, protocol, registries, ownership and mods. The [field guide](GUIDE.md) is consulted only when needed; [worked examples](EXAMPLES.md) demonstrate how to trace a task. Optional graphs can help orient an agent, but they are not authoritative or required.
 
 ## Maintenance and publication
 
-The guide was initially checked against game revision [`c9761cce87bfcf28f86aac1312e397b213adcd31`](https://github.com/Ron-warrior/minecraftjs-26-3-web/tree/c9761cce87bfcf28f86aac1312e397b213adcd31). The game changes: agents must check their actual working tree. This is guidance, not a live index or an automated analysis of all game code.
+The guide was initially checked against game revision [`c9761cce87bfcf28f86aac1312e397b213adcd31`](https://github.com/Ron-warrior/minecraftjs-26-3-web/tree/c9761cce87bfcf28f86aac1312e397b213adcd31); see [REVIEW.md](REVIEW.md) for evidence and limits. The game changes: agents must check their actual working tree. This is guidance, not a live index or an automated analysis of all game code.
 
 The **Publish guide** GitHub Actions workflow can be run manually. For Pages, select **GitHub Actions** as the source under repository Settings → Pages. The workflow publishes only this repository's guide, not the game or its assets.

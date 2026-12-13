@@ -8,13 +8,13 @@ on:
     inputs:
       game_ref:
         description: Game revision to check (branch, tag or SHA)
-        default: c9761cce87bfcf28f86aac1312e397b213adcd31
+        default: e797acaa2371326a105a9eb3c4c031005f9ad7a2
 
 permissions:
   contents: read
 
 env:
-  GAME_REF: ${{ inputs.game_ref || 'c9761cce87bfcf28f86aac1312e397b213adcd31' }}
+  GAME_REF: ${{ inputs.game_ref || 'e797acaa2371326a105a9eb3c4c031005f9ad7a2' }}
 
 jobs:
   paths:
@@ -53,6 +53,21 @@ jobs:
       - name: Shipped mod packs
         if: always()
         run: node tests/test-mod-regression.mjs
+      - name: Mod generator (plain English to a pack)
+        if: always()
+        run: node tests/test-generator.mjs
+      - name: Fabric converter (jar to pack, Sodium and Iris reports)
+        if: always()
+        run: node tests/test-fabric-convert.mjs
+      - name: Containers (crafting table, furnace, chests save round trip)
+        if: always()
+        run: node tests/test-containers.mjs
+      - name: Block machines (hopper, dispenser, anvil, enchanting table)
+        if: always()
+        run: node tests/test-machines.mjs
+      - name: Schematic import (.schem, .schematic, .litematic)
+        if: always()
+        run: node tests/test-schematic.mjs
       - name: WebGPU loss fallback (CPU stand-ins, not a GPU run)
         if: always()
         run: node tests/test-webgpu-fallback.mjs

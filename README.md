@@ -8,7 +8,7 @@ The skill builds on [Context Protocol](https://github.com/Ron-warrior/Context-Pr
 
 ## Maintenance and publication
 
-The guide was initially checked against game revision [`c9761cce87bfcf28f86aac1312e397b213adcd31`](https://github.com/Ron-warrior/minecraftjs-26-3-web/tree/c9761cce87bfcf28f86aac1312e397b213adcd31); see [REVIEW.md](REVIEW.md) for evidence and limits. The game changes: agents must check their actual working tree. This is guidance, not a live index or an automated analysis of all game code.
+The guide was initially checked against game revision [`c9761cce87bfcf28f86aac1312e397b213adcd31`](https://github.com/Ron-warrior/minecraftjs-26-3-web/tree/c9761cce87bfcf28f86aac1312e397b213adcd31) and re-checked against [`e797acaa2371326a105a9eb3c4c031005f9ad7a2`](https://github.com/Ron-warrior/minecraftjs-26-3-web/tree/e797acaa2371326a105a9eb3c4c031005f9ad7a2); see [REVIEW.md](REVIEW.md) for evidence and limits. The game changes: agents must check their actual working tree. This is guidance, not a live index or an automated analysis of all game code.
 
 The **Check guide against game** workflow verifies every game path the guide names and runs the focused game tests it cites, at the pinned revision on each push, or at any game revision from **Actions → Run workflow**. Locally: `node scripts/check-paths.mjs <game-checkout>`.
 

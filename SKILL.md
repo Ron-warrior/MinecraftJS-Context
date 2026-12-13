@@ -9,18 +9,18 @@ Use this guide when the user asks you to use it for [MinecraftJS 26.3](https://g
 ## Start
 1. Establish what outcome or bug the user means. Identify the actual checkout, branch, revision and any local changes if your tools allow; never assume GitHub main matches the working tree. Do not overwrite unrelated changes.
 2. Use [Context Protocol](https://github.com/Ron-warrior/Context-Protocol/blob/main/SKILL.md) if accessible and compatible with your tools. Otherwise: search names and paths, identify the definitions and callers, read the smallest sufficient surrounding blocks, implement the requested change, and verify it. Do not sacrifice correctness to a token budget.
-3. Consult the game repository's `README.md`, relevant project instructions, `docs/CURRENT_TASK.md`, and `docs/operator-notes.md` as needed. `CURRENT_TASK.md` may describe an unrelated previous task, not the user's assignment. Notes can be stale: current source and tests are evidence; verify contradictions rather than treating documentation as proof.
+3. Consult the game repository's `README.md`, relevant project instructions, `docs/CURRENT_TASK.md`, `docs/operator-notes.md`, `docs/HANDOFF.md` and root `HANDOFF.md` as needed. `CURRENT_TASK.md` may describe an unrelated previous task, not the user's assignment; the two handoffs differ, so check which your checkout carries. Notes can be stale: current source and tests are evidence; verify contradictions rather than treating documentation as proof.
 4. Read [GUIDE.md](GUIDE.md) only for the affected area. Its paths are starting points, not guarantees. Search if files moved. An optional graph or index is a navigation hint, not evidence of runtime behavior or completeness.
 
 ## Quick map (also usable when this document is pasted alone)
 
-Paths below are starting points from game revision `c9761cc`, not promises about your checkout. Search if they have moved.
+Paths below are starting points from game revision `e797aca`, not promises about your checkout. Search if they have moved.
 
-- Startup and assets: `app/index.html` → `app/mc-boot.js` → `app/js/main.js`; asset source: `app/adapter/mojang-source.js`.
-- World and save: `app/js/local/server.js`, `app/js/local/generator-choice.js`, `app/js/world/chunk263.js`, `app/js/world/anvil.js`.
-- Graphics: `app/js/gfx/device.js`, `app/js/platform/browser.js`, `app/js/gfx/{webgpu,webgl2,software}.js`.
-- Packets: `app/js/protocol/proto-modern.js`, `app/js/protocol/modern-play.js`; transports: `app/js/net/`.
-- Data and mods: `app/data/`, `app/js/world/blocks263.js`, `app/js/modules/{mod-api,runtime,shared}.js`.
+- Startup and assets: `app/index.html` → `app/mc-boot.js` → `app/js/main.js`; asset source: `app/adapter/mojang-source.js`; dev server: `tools/dev-server.mjs`.
+- World and save: `app/js/local/server.js`, `app/js/local/generator-choice.js`, `app/js/world/chunk.js`, `app/js/world/anvil.js`.
+- Graphics: `app/js/gfx/device.js`, `app/js/platform/browser.js`, `app/js/gfx/{webgpu,webgl2,software}.js`; custom renderer seam: `app/js/render/renderer.js`, `app/js/render/culling.js`.
+- Packets: `app/js/protocol/proto-modern.js`, `session-modern.js`, `modern-play.js`; transports: `app/js/net/`.
+- Data and mods: `app/data/`, `app/js/world/blocks263.js`, `app/js/modules/{mod-api,runtime,shared}.js`; mod generator: `app/js/modules/generator.js`, Fabric converter: `app/js/modules/fabric.js`, schematic import: `app/js/modules/schematic.js`.
 - Checks: game's `package.json` and `tests/test-263-all.sh`; `npm run dev` uses its own development server.
 
 ## During the task
